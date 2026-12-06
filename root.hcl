@@ -21,3 +21,18 @@ provider "aws" {
 }
 PROVIDER
 }
+
+generate "versions_override" {
+  path      = "versions_override.tf"
+  if_exists = "overwrite_terragrunt"
+  contents  = <<VERSIONS
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+VERSIONS
+}
